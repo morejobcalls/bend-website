@@ -139,7 +139,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"fOKsCBurIDJTlNfJ1cB8Z","p":"","c":["","blog","cedar-fence-cost",""],"i":false,"f":[[["",{"children":["blog",{"children":["cedar-fence-cost",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/aa0bf989743ccd0c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6","$L7","$L8"]}],"$L9"]}]]}],{"children":["blog","$La",{"children":["cedar-fence-cost","$Lb",{"children":["__PAGE__","$Lc",{},null,false]},null,false]},null,false]},null,false],"$Ld",false]],"m":"$undefined","G":["$e",[]],"s":false,"S":true}
+0:{"P":null,"b":"BQIWk7ZqqOWtAX2gGNMPh","p":"","c":["","blog","cedar-fence-cost",""],"i":false,"f":[[["",{"children":["blog",{"children":["cedar-fence-cost",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/aa0bf989743ccd0c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6","$L7","$L8"]}],"$L9"]}]]}],{"children":["blog","$La",{"children":["cedar-fence-cost","$Lb",{"children":["__PAGE__","$Lc",{},null,false]},null,false]},null,false]},null,false],"$Ld",false]],"m":"$undefined","G":["$e",[]],"s":false,"S":true}
 12:I[5321,[],""]
 13:I[4621,[],""]
 19:I[8508,[],"ViewportBoundary"]
@@ -781,7 +781,7 @@ f:T1ffe,/* vietnamese */
 .bfd .col.col-far{padding:56px 0 0 56px}
 @media (max-width:1000px){.bfd .col.col-far{padding:44px 0 0 32px}}
 5:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$10"}}]
-11:Tf44,(function(){
+11:T19cd,(function(){
 var HOOK="https://services.leadconnectorhq.com/hooks/ae8eCluYyGJ9p2CsL4eC/webhook-trigger/g7BXUayNHlhJnoPrboIj",RELAY="https://bend-lead-relay.spencer-80c.workers.dev/lead",PHONE="+1 541-647-7086",PREVIEW=false;
 try{if(!sessionStorage.getItem('bfd_land')){sessionStorage.setItem('bfd_land',location.href);sessionStorage.setItem('bfd_ref',document.referrer)}}catch(e){}
 function track(ev,p){try{window.fbq&&fbq('trackCustom',ev,p)}catch(e){}try{window.gtag&&gtag('event',ev==='WebsiteLead'?'generate_lead':'click_to_call',p)}catch(e){}}
@@ -791,6 +791,39 @@ function post(url,body,ms){var c=window.AbortController?new AbortController():nu
 function beacon(body){try{if(navigator.sendBeacon)return navigator.sendBeacon(RELAY,new Blob([JSON.stringify(body)],{type:'text/plain'}))}catch(e){}return false}
 function Q(){try{return JSON.parse(localStorage.getItem('bfd_q')||'[]')}catch(e){return[]}}
 function setQ(a){try{a.length?localStorage.setItem('bfd_q',JSON.stringify(a)):localStorage.removeItem('bfd_q')}catch(e){}}
+// Spam filter (2026-12-17): sales pitches and bots skip the CRM; the relay keeps them for review.
+var SPAM_STRONG = [
+  /if i were a (real|potential) (customer|client|lead)/i, /\bseo\b/i, /backlinks?/i, /guest post/i,
+  /lead ?gen(eration)?/i, /(more|qualified|exclusive|booked) (leads|appointments) (for|to) (you|your)/i,
+  /virtual assistants?/i, /\b(white ?label|outsourc\w*)\b/i, /google (my business|maps) (ranking|optimi)/i,
+  /(first|top|1st) page (of|on) google/i, /web(site)? (design|redesign|development) (services|agency|company)/i,
+  /marketing (agency|services|company|team)/i, /(digital|growth|performance) marketing/i, /\bppc\b/i,
+  /business (funding|loan|line of credit)|merchant cash|working capital/i, /crypto|bitcoin|forex/i,
+  /we (help|work with) (contractors|businesses|companies|deck builders|fence companies)/i,
+  /(book|schedule) a (quick |short )?(call|demo|meeting) (with me|with us)/i, /unsubscribe|opt[ -]?out/i,
+  /(ai|automation) (system|agent|receptionist|chatbot) (for|that)/i, /answering service/i,
+  /review(s)? (management|generation|service)/i, /reputation management/i
+];
+var SPAM_WEAK = [
+  /\bwe offer\b/i, /\bour (services|agency|clients|platform|software)\b/i, /\byour (business|company|agency)\b/i,
+  /\bgrow(th)? (your|the) business\b/i, /\bincrease (your )?(sales|revenue|calls|bookings)\b/i,
+  /\bfree (audit|trial|demo|analysis)\b/i, /\bcase stud(y|ies)\b/i, /\bROI\b/, /\bcompetitors?\b/i,
+  /\bresponse time\b/i, /\bdear (sir|madam|owner)\b/i, /\bgood day\b/i
+];
+var SPAM_EMAIL = /@[^@\s]*(leadgen|leads|marketing|seo|digital|agency|media|growth|crew|outreach|sales)[^@\s]*\.[a-z]+$/i;
+var PROJECT = /\b(deck|decks|fence|fencing|patio|pergola|railing|stairs|steps|gate|porch|backyard|back yard|yard|cover|trex|cedar|composite|hot tub)\b/i;
+function spamCheck(lead) {
+  if (lead.bfd_hp) return "honeypot";
+  var msg = String(lead.message || ""), text = [lead.name, msg].join(" ");
+  var strong = [];
+  for (var i = 0; i < SPAM_STRONG.length; i++) if (SPAM_STRONG[i].test(text)) strong.push(SPAM_STRONG[i].source.slice(0, 40));
+  if (PROJECT.test(msg)) return strong.length >= 2 ? "pitch: " + strong.join(" + ") : "";
+  if (strong.length) return "pitch: " + strong[0];
+  var hits = 0, why = [];
+  for (var j = 0; j < SPAM_WEAK.length; j++) if (SPAM_WEAK[j].test(text)) { hits++; why.push(SPAM_WEAK[j].source.slice(0, 25)); }
+  if (SPAM_EMAIL.test(String(lead.email || "").trim())) { hits++; why.push("email domain"); }
+  return hits >= 2 ? "pitch: " + why.join(" + ") : "";
+}
 function deliver(lead){
  var direct=HOOK?post(HOOK,lead,8000):Promise.resolve(false);
  return direct.then(function(ok){
@@ -814,6 +847,8 @@ document.addEventListener('submit',function(ev){
  lead.source='website';lead.page=location.href;
  try{lead.referrer=sessionStorage.getItem('bfd_ref')||document.referrer;lead.landing_page=sessionStorage.getItem('bfd_land')||location.href}catch(e){lead.referrer=document.referrer;lead.landing_page=location.href}
  lead._sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+ var why=spamCheck(lead);delete lead.bfd_hp;
+ if(why){lead._spam=why;if(!beacon(lead))post(RELAY,lead,4000);setTimeout(function(){location.href='/thank-you/'},300);return}
  form.setAttribute('data-sending','1');if(btn){btn.disabled=true;btn.setAttribute('data-label',btn.textContent);btn.textContent='Sending…'}
  deliver(lead).then(function(ok){
   if(ok){track('WebsiteLead',{page:location.pathname});setTimeout(function(){location.href='/thank-you/'},300);return}
