@@ -849,10 +849,10 @@ document.addEventListener('submit',function(ev){
  try{lead.referrer=sessionStorage.getItem('bfd_ref')||document.referrer;lead.landing_page=sessionStorage.getItem('bfd_land')||location.href}catch(e){lead.referrer=document.referrer;lead.landing_page=location.href}
  lead._sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  var why=spamCheck(lead);delete lead.bfd_hp;
- if(why){lead._spam=why;if(!beacon(lead))post(RELAY,lead,4000);setTimeout(function(){location.href='/thank-you/'},300);return}
+ if(why){lead._spam=why;if(!beacon(lead))post(RELAY,lead,4000);setTimeout(function(){location.href='/thank-you/?nb=1'},300);return}
  form.setAttribute('data-sending','1');if(btn){btn.disabled=true;btn.setAttribute('data-label',btn.textContent);btn.textContent='Sending…'}
  deliver(lead).then(function(ok){
-  if(ok){track('WebsiteLead',{page:location.pathname});setTimeout(function(){location.href='/thank-you/'},300);return}
+  if(ok){track('WebsiteLead',{page:location.pathname});setTimeout(function(){location.href='/thank-you/'+(lead.service?'?s='+encodeURIComponent(lead.service):'')},300);return}
   var q=Q();q.push(lead);setQ(q);beacon(lead);
   form.removeAttribute('data-sending');if(btn){btn.disabled=false;btn.textContent=btn.getAttribute('data-label')||btn.textContent}
   note.textContent='Your connection dropped before this sent. We saved it and will retry, but for the fastest answer call or text '+PHONE+'.';
