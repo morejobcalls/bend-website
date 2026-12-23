@@ -139,7 +139,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"BafhHr_8v-l4xcWo1frsY","p":"","c":["","about",""],"i":false,"f":[[["",{"children":["about",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/aa0bf989743ccd0c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6","$L7","$L8"]}],"$L9"]}]]}],{"children":["about","$La",{"children":["__PAGE__","$Lb",{},null,false]},null,false]},null,false],"$Lc",false]],"m":"$undefined","G":["$d",[]],"s":false,"S":true}
+0:{"P":null,"b":"7L7O5ZdxbgPE6Y1XXAxNw","p":"","c":["","about",""],"i":false,"f":[[["",{"children":["about",{"children":["__PAGE__",{}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/aa0bf989743ccd0c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6","$L7","$L8"]}],"$L9"]}]]}],{"children":["about","$La",{"children":["__PAGE__","$Lb",{},null,false]},null,false]},null,false],"$Lc",false]],"m":"$undefined","G":["$d",[]],"s":false,"S":true}
 11:I[5321,[],""]
 12:I[4621,[],""]
 13:I[9436,["436","static/chunks/436-eb8d6c9acae323d0.js","220","static/chunks/app/about/page-7502a7c6ad9d9c6b.js"],""]
@@ -782,7 +782,7 @@ f:T85c4,/* Bend Fence & Deck: A (Workshop) colors + warm hero, married to G (Bui
 .bfd .col.col-far{padding:56px 0 0 56px}
 @media (max-width:1000px){.bfd .col.col-far{padding:44px 0 0 32px}}
 5:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$f"}}]
-10:T19cd,(function(){
+10:T21f5,(function(){
 var HOOK="https://services.leadconnectorhq.com/hooks/ae8eCluYyGJ9p2CsL4eC/webhook-trigger/g7BXUayNHlhJnoPrboIj",RELAY="https://bend-lead-relay.spencer-80c.workers.dev/lead",PHONE="+1 541-647-7086",PREVIEW=false;
 try{if(!sessionStorage.getItem('bfd_land')){sessionStorage.setItem('bfd_land',location.href);sessionStorage.setItem('bfd_ref',document.referrer)}}catch(e){}
 function track(ev,p){try{window.fbq&&fbq('trackCustom',ev,p)}catch(e){}try{window.gtag&&gtag('event',ev==='WebsiteLead'?'generate_lead':'click_to_call',p)}catch(e){}}
@@ -792,38 +792,68 @@ function post(url,body,ms){var c=window.AbortController?new AbortController():nu
 function beacon(body){try{if(navigator.sendBeacon)return navigator.sendBeacon(RELAY,new Blob([JSON.stringify(body)],{type:'text/plain'}))}catch(e){}return false}
 function Q(){try{return JSON.parse(localStorage.getItem('bfd_q')||'[]')}catch(e){return[]}}
 function setQ(a){try{a.length?localStorage.setItem('bfd_q',JSON.stringify(a)):localStorage.removeItem('bfd_q')}catch(e){}}
-// Spam filter (2026-12-17): sales pitches and bots skip the CRM; the relay keeps them for review.
+// Spam filter (2026-12-17, tightened 2026-12-23): sales pitches and bots skip the CRM; the relay keeps them for review.
 var SPAM_STRONG = [
-  /if i were a (real|potential) (customer|client|lead)/i, /\bseo\b/i, /backlinks?/i, /guest post/i,
+  /if i were a (real|potential|new )?(customer|client|lead)/i, /\bseo\b/i, /backlinks?/i, /guest post/i,
   /lead ?gen(eration)?/i, /(more|qualified|exclusive|booked) (leads|appointments) (for|to) (you|your)/i,
-  /virtual assistants?/i, /\b(white ?label|outsourc\w*)\b/i, /google (my business|maps) (ranking|optimi)/i,
-  /(first|top|1st) page (of|on) google/i, /web(site)? (design|redesign|development) (services|agency|company)/i,
+  /virtual assistants?/i, /\b(white ?label|outsourc\w*)\b/i, /google (my business|maps) (ranking|rating|listing|optimi)/i,
+  /(first|top|1st) page (of|on) google/i, /web(site)? ?(design|redesign|development)\b/i,
   /marketing (agency|services|company|team)/i, /(digital|growth|performance) marketing/i, /\bppc\b/i,
   /business (funding|loan|line of credit)|merchant cash|working capital/i, /crypto|bitcoin|forex/i,
   /we (help|work with) (contractors|businesses|companies|deck builders|fence companies)/i,
   /(book|schedule) a (quick |short )?(call|demo|meeting) (with me|with us)/i, /unsubscribe|opt[ -]?out/i,
   /(ai|automation) (system|agent|receptionist|chatbot) (for|that)/i, /answering service/i,
-  /review(s)? (management|generation|service)/i, /reputation management/i
+  /review(s)? (management|generation|service)/i, /reputation management/i,
+  /\b(we|i) (help|set (that|this|it) up for|work with|build for) (local|small|trade|home[- ]service) business(es)?/i,
+  /\bfor (local|small|trade|home[- ]service) business(es)?\b/i,
+  /\bai[- ](phone|voice|sales|call|calling) (assistants?|agents?|reps?|receptionists?)/i,
+  /\b(whatsapp|telegram)\b/i, /(5|five)[- ]star reviews/i, /\btop (3|three) (in|on|of|google|results|spots?)\b/i,
+  /your website looks (great|good|nice|amazing)/i, /\bdone[- ]for[- ]you\b/i, /\bcancel any ?time\b/i,
+  /\bfind(ing)? new customers\b/i, /\b(growth|media|digital|seo) agency\b/i
 ];
 var SPAM_WEAK = [
   /\bwe offer\b/i, /\bour (services|agency|clients|platform|software)\b/i, /\byour (business|company|agency)\b/i,
   /\bgrow(th)? (your|the) business\b/i, /\bincrease (your )?(sales|revenue|calls|bookings)\b/i,
   /\bfree (audit|trial|demo|analysis)\b/i, /\bcase stud(y|ies)\b/i, /\bROI\b/, /\bcompetitors?\b/i,
-  /\bresponse time\b/i, /\bdear (sir|madam|owner)\b/i, /\bgood day\b/i
+  /\bresponse time\b/i, /\bdear (sir|madam|owner|team)\b/i, /\bgood day\b/i,
+  /https?:\/\/|www\./i, /\$\d+ ?(a|per|\/) ?(mo|month)\b/i, /\bautomat(ion|ed|ically)\b/i, /\bguaranteed\b/i
 ];
-var SPAM_EMAIL = /@[^@\s]*(leadgen|leads|marketing|seo|digital|agency|media|growth|crew|outreach|sales)[^@\s]*\.[a-z]+$/i;
-var PROJECT = /\b(deck|decks|fence|fencing|patio|pergola|railing|stairs|steps|gate|porch|backyard|back yard|yard|cover|trex|cedar|composite|hot tub)\b/i;
+var SPAM_EMAIL = /@[^@\s]*(leadgen|leads|marketing|seo|digital|agency|media|growth|crew|outreach|sales|agent|studio)[^@\s]*\.[a-z]+$|\.ai$/i;
+// A message that talks about the homeowner's own project needs two strong pitch phrases to be held,
+// so "I run a marketing company, but we want a cedar fence" still reaches the office.
+var PROJECT = /\b(deck|decks|fence|fences|fencing|patio|pergola|railing|stairs|steps|gate|porch|backyard|back yard|yard|cover|trex|cedar|composite|hot tub|siding)\b/i;
+// Not written in English: mostly non-Latin letters (Greek, Armenian, Cyrillic...) or heavy accents (Vietnamese).
+function foreign(msg) {
+  var letters = msg.replace(/[^A-Za-z\u00C0-\uFFFF]/g, ""), odd = letters.replace(/[A-Za-z]/g, "");
+  return letters.length >= 8 && odd.length / letters.length > 0.15;
+}
+// A US number has 10 digits (or 11 starting with 1), an area code that does not start with 0 or 1, and is not one digit repeated.
+function badPhone(p) {
+  var d = String(p || "").replace(/\D/g, "");
+  if (!d) return false;
+  if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+  return d.length !== 10 || /^[01]/.test(d) || /^(\d)\1{9}$/.test(d);
+}
 function spamCheck(lead) {
   if (lead.bfd_hp) return "honeypot";
   var msg = String(lead.message || ""), text = [lead.name, msg].join(" ");
+  if (/<a\s|https?:\/\//i.test(String(lead.name || ""))) return "pitch: link in name";
+  if (foreign(msg)) return "pitch: not in English";
   var strong = [];
   for (var i = 0; i < SPAM_STRONG.length; i++) if (SPAM_STRONG[i].test(text)) strong.push(SPAM_STRONG[i].source.slice(0, 40));
-  if (PROJECT.test(msg)) return strong.length >= 2 ? "pitch: " + strong.join(" + ") : "";
-  if (strong.length) return "pitch: " + strong[0];
+  var project = PROJECT.test(msg);
+  if (project) { if (strong.length >= 2) return "pitch: " + strong.join(" + "); }
+  else if (strong.length) return "pitch: " + strong[0];
   var hits = 0, why = [];
   for (var j = 0; j < SPAM_WEAK.length; j++) if (SPAM_WEAK[j].test(text)) { hits++; why.push(SPAM_WEAK[j].source.slice(0, 25)); }
   if (SPAM_EMAIL.test(String(lead.email || "").trim())) { hits++; why.push("email domain"); }
-  return hits >= 2 ? "pitch: " + why.join(" + ") : "";
+  if (strong.length) { hits++; why.push(strong[0]); }
+  if (badPhone(lead.phone)) {
+    hits++; why.push("not a US phone");
+    if (!project && msg.replace(/\s+/g, " ").trim().length < 60) { hits++; why.push("no project detail"); }
+  }
+  var need = project ? 3 : 2;
+  return hits >= need ? "soft: " + why.join(" + ") : "";
 }
 function deliver(lead){
  var direct=HOOK?post(HOOK,lead,8000):Promise.resolve(false);
@@ -864,7 +894,7 @@ document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closes
 8:[["$","script",null,{"async":true,"src":"https://www.googletagmanager.com/gtag/js?id=G-WGWTLZLKM0"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-WGWTLZLKM0');"}}]]
 9:["$","body",null,{"children":["$","$L11",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L12",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","div",null,{"className":"mx-auto max-w-xl px-4 py-24 text-center","children":[["$","h1",null,{"className":"text-3xl font-bold","children":"That page has moved or never existed"}],["$","p",null,{"className":"mt-3 text-gray-600","children":"Here's where most people were heading:"}],["$","div",null,{"className":"mt-6 flex flex-wrap justify-center gap-3","children":[["$","a",null,{"href":"/services","className":"underline","children":"Services"}],["$","a",null,{"href":"/quote","className":"underline","children":"Get a quote"}],["$","a",null,{"href":"/reviews","className":"underline","children":"Reviews"}],["$","a",null,{"href":"/contact","className":"underline","children":"Contact"}]]}],["$","a",null,{"href":"tel:+15416477086","className":"mt-8 inline-block rounded-lg bg-gray-900 px-6 py-3 font-semibold text-white","children":["Or just call ","+1 541-647-7086"]}]]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}]
 a:["$","$1","c",{"children":[null,["$","$L11",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L12",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-b:["$","$1","c",{"children":[["$","div",null,{"className":"bfd","children":[["$","header",null,{"className":"hdr","children":[false,["$","div",null,{"className":"util","children":["$","div",null,{"className":"wrap","children":[["$","span",null,{"children":"Serving Bend, Redmond & all of Central Oregon"}],["$","span",null,{"children":["Oregon ","CCB #204674"," · ",["$","a",null,{"href":"tel:+15416477086","children":["$","b",null,{"children":"(541) 647-7086"}]}]]}]]}]}],["$","div",null,{"className":"bar-top","children":["$","div",null,{"className":"wrap top","children":[["$","$L13",null,{"href":"/","className":"logo","aria-label":"Bend Fence & Deck home","children":["$","img",null,{"src":"/images/brand/logo-light.png","alt":"Bend Fence & Deck","className":"$undefined","loading":"eager","decoding":"async"}]}],["$","nav",null,{"className":"nav","aria-label":"Main","children":[["$","$L13","/services/fence-company/",{"href":"/services/fence-company/","children":"Fences"}],["$","$L13","/services/deck-builder/",{"href":"/services/deck-builder/","children":"Decks"}],["$","$L13","/services/pergolas/",{"href":"/services/pergolas/","children":"Covers"}],["$","$L13","/design-process/",{"href":"/design-process/","children":"Our Process"}],["$","$L13","/projects/",{"href":"/projects/","children":"Projects"}],["$","$L13","/about/",{"href":"/about/","children":"About"}]]}],["$","div",null,{"className":"right","children":[["$","a",null,{"className":"tel","href":"tel:+15416477086","children":"(541) 647-7086"}],["$","$L13",null,{"className":"btn btn-p btn-sm","href":"/contact/","children":"Book a design meeting"}],["$","details",null,{"className":"menu","children":[["$","summary",null,{"aria-label":"Open menu","children":[["$","span",null,{}],["$","span",null,{}],["$","span",null,{}]]}],["$","div",null,{"className":"menu-panel","children":[[["$","$L13","/services/fence-company/",{"href":"/services/fence-company/","children":"Fences"}],["$","$L13","/services/deck-builder/",{"href":"/services/deck-builder/","children":"Decks"}],["$","$L13","/services/pergolas/",{"href":"/services/pergolas/","children":"Covers"}],["$","$L13","/design-process/",{"href":"/design-process/","children":"Our Process"}],["$","$L13","/projects/",{"href":"/projects/","children":"Projects"}],["$","$L13","/about/",{"href":"/about/","children":"About"}]],["$","$L13",null,{"href":"/reviews/","children":"Reviews"}],["$","$L13",null,{"href":"/contact/","children":"Contact"}],["$","a",null,{"href":"tel:+15416477086","className":"btn btn-p","children":["Call ","(541) 647-7086"]}]]}]]}]]}]]}]}]]}],["$","main",null,{"children":[["$","section",null,{"className":"warm","children":["$","div",null,{"className":"wrap letter-wrap","children":[["$","div",null,{"className":"letter-pic","children":["$","img",null,{"src":"/images/team/brian-and-cassy-wallace-note.webp","alt":"Brian and Cassy Wallace","className":"top","loading":"eager","decoding":"async"}]}],["$","div",null,{"className":"letter","children":[["$","div",null,{"className":"stamp","children":["$","span",null,{"children":["If my name's on your fence",["$","b",null,{"children":"Brian"}],"approved"]}]}],["$","span",null,{"className":"eb","children":"A note from the owner"}],["$","h1",null,{"className":"pf","children":"“If my name's on your fence, then you can count on me to stand behind it.”"}],["$","p",null,{"children":"I started training as a carpenter when I was just 18 years old, on the outskirts of Portland working in the rain and the mud. From the very beginning, I have loved construction because I love the sense of accomplishment you get when you complete a job, whether it's a small fence or an entire custom home."}],["$","p",null,{"children":"Back in 2000, I moved my family to Bend and I couldn't have chosen a better place to raise my three kids and build our family business. There's nothing better than the summers we've spent on the lake wake surfing and camping with the kids, winters out playing in the snow on our home mountain, and dirt bike riding out on the BLM all year."}],["$","p",null,{"children":"I built my business on the foundation of honesty, top of the line craftsmanship, and high quality customer service. We have enjoyed over 25 years of working with and for this beautiful community, helping it to grow and flourish. While we've seen our share of hard times, I truly feel that for every ounce of sweat and elbow grease that we have put into this community, we have received untold blessings in return."}],"$L14","$L15","$L16","$L17"]}]]}]}],"$L18","$L19","$L1a","$L1b"]}],"$L1c"]}],null,"$L1d"]}]
+b:["$","$1","c",{"children":[["$","div",null,{"className":"bfd","children":[["$","header",null,{"className":"hdr","children":[false,["$","div",null,{"className":"util","children":["$","div",null,{"className":"wrap","children":[["$","span",null,{"children":"Serving Bend, Redmond & all of Central Oregon"}],["$","span",null,{"children":["Oregon ","CCB #204674"," · ",["$","a",null,{"href":"tel:+15416477086","children":["$","b",null,{"children":"(541) 647-7086"}]}]]}]]}]}],["$","div",null,{"className":"bar-top","children":["$","div",null,{"className":"wrap top","children":[["$","$L13",null,{"href":"/","className":"logo","aria-label":"Bend Fence & Deck home","children":["$","img",null,{"src":"/images/brand/logo-light.png","alt":"Bend Fence & Deck","className":"$undefined","loading":"eager","decoding":"async"}]}],["$","nav",null,{"className":"nav","aria-label":"Main","children":[["$","$L13","/services/fence-company/",{"href":"/services/fence-company/","children":"Fences"}],["$","$L13","/services/deck-builder/",{"href":"/services/deck-builder/","children":"Decks"}],["$","$L13","/services/pergolas/",{"href":"/services/pergolas/","children":"Covers"}],["$","$L13","/design-process/",{"href":"/design-process/","children":"Our Process"}],["$","$L13","/projects/",{"href":"/projects/","children":"Projects"}],["$","$L13","/about/",{"href":"/about/","children":"About"}]]}],["$","div",null,{"className":"right","children":[["$","a",null,{"className":"tel","href":"tel:+15416477086","children":"(541) 647-7086"}],["$","$L13",null,{"className":"btn btn-p btn-sm","href":"/contact/","children":"Book a design meeting"}],["$","details",null,{"className":"menu","children":[["$","summary",null,{"aria-label":"Open menu","children":[["$","span",null,{}],["$","span",null,{}],["$","span",null,{}]]}],["$","div",null,{"className":"menu-panel","children":[[["$","$L13","/services/fence-company/",{"href":"/services/fence-company/","children":"Fences"}],["$","$L13","/services/deck-builder/",{"href":"/services/deck-builder/","children":"Decks"}],["$","$L13","/services/pergolas/",{"href":"/services/pergolas/","children":"Covers"}],["$","$L13","/design-process/",{"href":"/design-process/","children":"Our Process"}],["$","$L13","/projects/",{"href":"/projects/","children":"Projects"}],["$","$L13","/about/",{"href":"/about/","children":"About"}]],["$","$L13",null,{"href":"/reviews/","children":"Reviews"}],["$","$L13",null,{"href":"/contact/","children":"Contact"}],["$","a",null,{"href":"tel:+15416477086","className":"btn btn-p","children":["Call ","(541) 647-7086"]}]]}]]}]]}]]}]}]]}],["$","main",null,{"children":[["$","section",null,{"className":"warm","children":["$","div",null,{"className":"wrap letter-wrap","children":[["$","div",null,{"className":"letter-pic","children":["$","img",null,{"src":"/images/team/brian-and-cassy-wallace-note.webp","alt":"Brian and Cassy Wallace","className":"top","loading":"eager","decoding":"async"}]}],["$","div",null,{"className":"letter","children":[["$","div",null,{"className":"stamp","children":["$","span",null,{"children":["If my name's on your project",["$","b",null,{"children":"Brian"}],"approved"]}]}],["$","span",null,{"className":"eb","children":"A note from the owner"}],["$","h1",null,{"className":"pf","children":"“If my name's on your project, then you can count on me to stand behind it.”"}],["$","p",null,{"children":"I started training as a carpenter when I was just 18 years old, on the outskirts of Portland working in the rain and the mud. From the very beginning, I have loved construction because I love the sense of accomplishment you get when you complete a job, whether it's a small fence or an entire custom home."}],["$","p",null,{"children":"Back in 2000, I moved my family to Bend and I couldn't have chosen a better place to raise my three kids and build our family business. There's nothing better than the summers we've spent on the lake wake surfing and camping with the kids, winters out playing in the snow on our home mountain, and dirt bike riding out on the BLM all year."}],["$","p",null,{"children":"I built my business on the foundation of honesty, top of the line craftsmanship, and high quality customer service. We have enjoyed over 25 years of working with and for this beautiful community, helping it to grow and flourish. While we've seen our share of hard times, I truly feel that for every ounce of sweat and elbow grease that we have put into this community, we have received untold blessings in return."}],"$L14","$L15","$L16","$L17"]}]]}]}],"$L18","$L19","$L1a","$L1b"]}],"$L1c"]}],null,"$L1d"]}]
 c:["$","$1","h",{"children":[null,[["$","$L1e",null,{"children":"$L1f"}],null],["$","$L20",null,{"children":["$","div",null,{"hidden":true,"children":["$","$21",null,{"fallback":null,"children":"$L22"}]}]}]]}]
 26:I[8508,[],"OutletBoundary"]
 28:I[4069,[],"AsyncMetadataOutlet"]

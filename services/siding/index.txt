@@ -139,7 +139,7 @@ button,input,select,textarea{font-family:inherit;font-size:inherit}
 
 /* ---- design system stylesheet ---- */
 
-0:{"P":null,"b":"BafhHr_8v-l4xcWo1frsY","p":"","c":["","services","siding",""],"i":false,"f":[[["",{"children":["services",{"children":["siding",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/aa0bf989743ccd0c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6","$L7","$L8"]}],"$L9"]}]]}],{"children":["services","$La",{"children":["siding","$Lb",{"children":["__PAGE__","$Lc",{},null,false]},null,false]},null,false]},null,false],"$Ld",false]],"m":"$undefined","G":["$e",[]],"s":false,"S":true}
+0:{"P":null,"b":"7L7O5ZdxbgPE6Y1XXAxNw","p":"","c":["","services","siding",""],"i":false,"f":[[["",{"children":["services",{"children":["siding",{"children":["__PAGE__",{}]}]}]},"$undefined","$undefined",true],["",["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/aa0bf989743ccd0c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preconnect","href":"https://fonts.googleapis.com"}],["$","link",null,{"rel":"preconnect","href":"https://fonts.gstatic.com","crossOrigin":""}],["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3","$L4","$L5","$L6","$L7","$L8"]}],"$L9"]}]]}],{"children":["services","$La",{"children":["siding","$Lb",{"children":["__PAGE__","$Lc",{},null,false]},null,false]},null,false]},null,false],"$Ld",false]],"m":"$undefined","G":["$e",[]],"s":false,"S":true}
 12:I[5321,[],""]
 13:I[4621,[],""]
 14:I[9436,["436","static/chunks/436-eb8d6c9acae323d0.js","900","static/chunks/app/services/siding/page-7502a7c6ad9d9c6b.js"],""]
@@ -782,7 +782,7 @@ f:T1ffe,/* vietnamese */
 .bfd .col.col-far{padding:56px 0 0 56px}
 @media (max-width:1000px){.bfd .col.col-far{padding:44px 0 0 32px}}
 5:["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$10"}}]
-11:T19cd,(function(){
+11:T21f5,(function(){
 var HOOK="https://services.leadconnectorhq.com/hooks/ae8eCluYyGJ9p2CsL4eC/webhook-trigger/g7BXUayNHlhJnoPrboIj",RELAY="https://bend-lead-relay.spencer-80c.workers.dev/lead",PHONE="+1 541-647-7086",PREVIEW=false;
 try{if(!sessionStorage.getItem('bfd_land')){sessionStorage.setItem('bfd_land',location.href);sessionStorage.setItem('bfd_ref',document.referrer)}}catch(e){}
 function track(ev,p){try{window.fbq&&fbq('trackCustom',ev,p)}catch(e){}try{window.gtag&&gtag('event',ev==='WebsiteLead'?'generate_lead':'click_to_call',p)}catch(e){}}
@@ -792,38 +792,68 @@ function post(url,body,ms){var c=window.AbortController?new AbortController():nu
 function beacon(body){try{if(navigator.sendBeacon)return navigator.sendBeacon(RELAY,new Blob([JSON.stringify(body)],{type:'text/plain'}))}catch(e){}return false}
 function Q(){try{return JSON.parse(localStorage.getItem('bfd_q')||'[]')}catch(e){return[]}}
 function setQ(a){try{a.length?localStorage.setItem('bfd_q',JSON.stringify(a)):localStorage.removeItem('bfd_q')}catch(e){}}
-// Spam filter (2026-12-17): sales pitches and bots skip the CRM; the relay keeps them for review.
+// Spam filter (2026-12-17, tightened 2026-12-23): sales pitches and bots skip the CRM; the relay keeps them for review.
 var SPAM_STRONG = [
-  /if i were a (real|potential) (customer|client|lead)/i, /\bseo\b/i, /backlinks?/i, /guest post/i,
+  /if i were a (real|potential|new )?(customer|client|lead)/i, /\bseo\b/i, /backlinks?/i, /guest post/i,
   /lead ?gen(eration)?/i, /(more|qualified|exclusive|booked) (leads|appointments) (for|to) (you|your)/i,
-  /virtual assistants?/i, /\b(white ?label|outsourc\w*)\b/i, /google (my business|maps) (ranking|optimi)/i,
-  /(first|top|1st) page (of|on) google/i, /web(site)? (design|redesign|development) (services|agency|company)/i,
+  /virtual assistants?/i, /\b(white ?label|outsourc\w*)\b/i, /google (my business|maps) (ranking|rating|listing|optimi)/i,
+  /(first|top|1st) page (of|on) google/i, /web(site)? ?(design|redesign|development)\b/i,
   /marketing (agency|services|company|team)/i, /(digital|growth|performance) marketing/i, /\bppc\b/i,
   /business (funding|loan|line of credit)|merchant cash|working capital/i, /crypto|bitcoin|forex/i,
   /we (help|work with) (contractors|businesses|companies|deck builders|fence companies)/i,
   /(book|schedule) a (quick |short )?(call|demo|meeting) (with me|with us)/i, /unsubscribe|opt[ -]?out/i,
   /(ai|automation) (system|agent|receptionist|chatbot) (for|that)/i, /answering service/i,
-  /review(s)? (management|generation|service)/i, /reputation management/i
+  /review(s)? (management|generation|service)/i, /reputation management/i,
+  /\b(we|i) (help|set (that|this|it) up for|work with|build for) (local|small|trade|home[- ]service) business(es)?/i,
+  /\bfor (local|small|trade|home[- ]service) business(es)?\b/i,
+  /\bai[- ](phone|voice|sales|call|calling) (assistants?|agents?|reps?|receptionists?)/i,
+  /\b(whatsapp|telegram)\b/i, /(5|five)[- ]star reviews/i, /\btop (3|three) (in|on|of|google|results|spots?)\b/i,
+  /your website looks (great|good|nice|amazing)/i, /\bdone[- ]for[- ]you\b/i, /\bcancel any ?time\b/i,
+  /\bfind(ing)? new customers\b/i, /\b(growth|media|digital|seo) agency\b/i
 ];
 var SPAM_WEAK = [
   /\bwe offer\b/i, /\bour (services|agency|clients|platform|software)\b/i, /\byour (business|company|agency)\b/i,
   /\bgrow(th)? (your|the) business\b/i, /\bincrease (your )?(sales|revenue|calls|bookings)\b/i,
   /\bfree (audit|trial|demo|analysis)\b/i, /\bcase stud(y|ies)\b/i, /\bROI\b/, /\bcompetitors?\b/i,
-  /\bresponse time\b/i, /\bdear (sir|madam|owner)\b/i, /\bgood day\b/i
+  /\bresponse time\b/i, /\bdear (sir|madam|owner|team)\b/i, /\bgood day\b/i,
+  /https?:\/\/|www\./i, /\$\d+ ?(a|per|\/) ?(mo|month)\b/i, /\bautomat(ion|ed|ically)\b/i, /\bguaranteed\b/i
 ];
-var SPAM_EMAIL = /@[^@\s]*(leadgen|leads|marketing|seo|digital|agency|media|growth|crew|outreach|sales)[^@\s]*\.[a-z]+$/i;
-var PROJECT = /\b(deck|decks|fence|fencing|patio|pergola|railing|stairs|steps|gate|porch|backyard|back yard|yard|cover|trex|cedar|composite|hot tub)\b/i;
+var SPAM_EMAIL = /@[^@\s]*(leadgen|leads|marketing|seo|digital|agency|media|growth|crew|outreach|sales|agent|studio)[^@\s]*\.[a-z]+$|\.ai$/i;
+// A message that talks about the homeowner's own project needs two strong pitch phrases to be held,
+// so "I run a marketing company, but we want a cedar fence" still reaches the office.
+var PROJECT = /\b(deck|decks|fence|fences|fencing|patio|pergola|railing|stairs|steps|gate|porch|backyard|back yard|yard|cover|trex|cedar|composite|hot tub|siding)\b/i;
+// Not written in English: mostly non-Latin letters (Greek, Armenian, Cyrillic...) or heavy accents (Vietnamese).
+function foreign(msg) {
+  var letters = msg.replace(/[^A-Za-z\u00C0-\uFFFF]/g, ""), odd = letters.replace(/[A-Za-z]/g, "");
+  return letters.length >= 8 && odd.length / letters.length > 0.15;
+}
+// A US number has 10 digits (or 11 starting with 1), an area code that does not start with 0 or 1, and is not one digit repeated.
+function badPhone(p) {
+  var d = String(p || "").replace(/\D/g, "");
+  if (!d) return false;
+  if (d.length === 11 && d.charAt(0) === "1") d = d.slice(1);
+  return d.length !== 10 || /^[01]/.test(d) || /^(\d)\1{9}$/.test(d);
+}
 function spamCheck(lead) {
   if (lead.bfd_hp) return "honeypot";
   var msg = String(lead.message || ""), text = [lead.name, msg].join(" ");
+  if (/<a\s|https?:\/\//i.test(String(lead.name || ""))) return "pitch: link in name";
+  if (foreign(msg)) return "pitch: not in English";
   var strong = [];
   for (var i = 0; i < SPAM_STRONG.length; i++) if (SPAM_STRONG[i].test(text)) strong.push(SPAM_STRONG[i].source.slice(0, 40));
-  if (PROJECT.test(msg)) return strong.length >= 2 ? "pitch: " + strong.join(" + ") : "";
-  if (strong.length) return "pitch: " + strong[0];
+  var project = PROJECT.test(msg);
+  if (project) { if (strong.length >= 2) return "pitch: " + strong.join(" + "); }
+  else if (strong.length) return "pitch: " + strong[0];
   var hits = 0, why = [];
   for (var j = 0; j < SPAM_WEAK.length; j++) if (SPAM_WEAK[j].test(text)) { hits++; why.push(SPAM_WEAK[j].source.slice(0, 25)); }
   if (SPAM_EMAIL.test(String(lead.email || "").trim())) { hits++; why.push("email domain"); }
-  return hits >= 2 ? "pitch: " + why.join(" + ") : "";
+  if (strong.length) { hits++; why.push(strong[0]); }
+  if (badPhone(lead.phone)) {
+    hits++; why.push("not a US phone");
+    if (!project && msg.replace(/\s+/g, " ").trim().length < 60) { hits++; why.push("no project detail"); }
+  }
+  var need = project ? 3 : 2;
+  return hits >= need ? "soft: " + why.join(" + ") : "";
 }
 function deliver(lead){
  var direct=HOOK?post(HOOK,lead,8000):Promise.resolve(false);
